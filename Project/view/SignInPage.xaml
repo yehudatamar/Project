@@ -6,7 +6,8 @@
              xmlns:viewmodels="clr-namespace:Project.ViewModels"
              x:Class="Project.view.SignInPage"
              x:DataType="viewmodels:SignInViewModel"
-             Title="SignIn">
+             Title="SignIn"
+             NavigationPage.HasNavigationBar="False">
 
     <Grid RowDefinitions="*, Auto, Auto, Auto, Auto, *" Margin="30">
 

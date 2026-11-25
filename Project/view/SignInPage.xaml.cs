@@ -11,9 +11,10 @@ public partial class SignInPage : ContentPage
 	}
     private async void OnSignUpClicked(object sender, EventArgs e)
     {
-        if (Shell.Current != null)
-        {
-            await Shell.Current.GoToAsync("//SignUpPage");
-        }
+        //if (Shell.Current != null)
+        //{
+        //    await Shell.Current.GoToAsync("//SignUpPage");
+        //}
+        await Navigation.PushAsync(new SignUpPage());
     }
 }

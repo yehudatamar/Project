@@ -1,12 +1,14 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
+using CommunityToolkit.Mvvm.ComponentModel;
 using Project.Helpers;
 using Project.Services;
+using Project.view;
 
 namespace Project.ViewModels;
 
-public class SignInViewModel : INotifyPropertyChanged
+public class SignInViewModel : ObservableObject
 {
     private string _userName = string.Empty;
     private string _password = string.Empty;
@@ -141,6 +143,12 @@ public class SignInViewModel : INotifyPropertyChanged
 
         TogglePasswordCommand = new Command(ExecuteTogglePassword);
         SignInCommand = new Command(ExecuteSignIn);
+
+        if((App.Current as App)!.IsDebugMode)
+        {
+            UserName = "admin@mail.com";
+            UserPassword = "admin";
+        }
     }
 
     private void ExecuteTogglePassword()
@@ -184,14 +192,5 @@ public class SignInViewModel : INotifyPropertyChanged
             SignInMessageColor = Colors.Red;
             SignInMessageVisible = true;
         }
-    }
-
-    // --- מימוש INotifyPropertyChanged ---
-
-    public event PropertyChangedEventHandler PropertyChanged;
-
-    protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }

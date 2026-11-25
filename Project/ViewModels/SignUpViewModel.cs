@@ -1,10 +1,11 @@
-﻿using System.Windows.Input;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Project.Helpers;
 using Project.Services;
+using System.Windows.Input;
 
 namespace Project.ViewModels;
 
-public class SignUpViewModel : ViewModelBase
+public class SignUpViewModel : ObservableObject
 {
     private string _firstName = string.Empty;
     private string _lastName = string.Empty;
@@ -128,6 +129,16 @@ public class SignUpViewModel : ViewModelBase
         ShowPasswordCommand = new Command(TogglePasswordButton);
         SignUpCommand = new Command(SignUp, Validate);
         SignInCommand = new Command(ExecuteSignIn);
+
+        if ((App.Current as App)!.IsDebugMode)
+        {
+            FirstName = "Tamar";
+            LastName = "Yehuda";
+            UserEmail = "hello@com.gmail";
+            UserPassword = "123456";
+            Mobile = "0527032255";
+
+        }
     }
 
     private void TogglePasswordButton()
@@ -167,9 +178,10 @@ public class SignUpViewModel : ViewModelBase
 
     private async void ExecuteSignIn()
     {
-        if (Shell.Current != null)
-        {
-            await Shell.Current.GoToAsync("//SignInPage");
-        }
+        //if (Shell.Current != null)
+        //{
+        //    await Shell.Current.GoToAsync("//SignInPage");
+        //}
+        await Application.Current.Windows[0].Page.Navigation.PopAsync();
     }
 }

@@ -171,14 +171,20 @@ public class SignInViewModel : ObservableObject
 
             await Task.Delay(500);
 
-            if (Shell.Current != null)
+            //if (Shell.Current != null)
+            //{
+            //    await Shell.Current.GoToAsync("//MainPage");
+            //}
+
+            (App.Current as App)!.CurrentUser = new Models.AppUser
             {
-                await Shell.Current.GoToAsync("//MainPage");
-            }
-            else
-            {
-                Application.Current.MainPage = new MainPage();
-            }
+                UserEmail = UserName,
+                UserPassword = UserPassword,
+                IsAdmin = true // זמנית true כדי שתוכלי לראות את כפתור המנהל בבדיקה
+            };
+
+            // מעבר ל-AppShell עם ה-ViewModel שיצרנו
+            Application.Current.Windows[0].Page = new AppShell(new AppShellViewModel());
         }
         else
         {

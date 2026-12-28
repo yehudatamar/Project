@@ -1,8 +1,8 @@
 namespace Project.view;
 
-public class MainPage : ContentPage
+public class AdminPage : ContentPage
 {
-	public MainPage()
+	public AdminPage()
 	{
 		Content = new VerticalStackLayout
 		{

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<Shell
+<!--<Shell
     x:Class="Project.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -7,21 +7,76 @@
     xmlns:views="clr-namespace:Project.view"
     Shell.FlyoutBehavior="Disabled">
 
-    <!-- מסך הכניסה הוא המסך הראשוני והוא בודד (ללא סרגל תחתון) -->
+    --><!-- מסך הכניסה הוא המסך הראשוני והוא בודד (ללא סרגל תחתון) --><!--
     <ShellContent
         Title="SignIn"
         ContentTemplate="{DataTemplate views:SignInPage}" 
         Route="SignInPage" />
 
-    <!-- המסך הראשי רשום כנתיב נפרד -->
+    --><!-- המסך הראשי רשום כנתיב נפרד --><!--
     <ShellContent
         Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
+        ContentTemplate="{DataTemplate views:MainPage}"
         Route="MainPage" />
     
-    <!-- מסך הרשמה -->
+    --><!-- מסך הרשמה --><!--
     <ShellContent
         Title="SignUp"
         ContentTemplate="{DataTemplate views:SignUpPage}"
         Route="SignUpPage" />
+</Shell>-->
+<Shell
+    x:Class="Project.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Project.view"
+    Title="StudyFlow">
+
+    <Shell.TitleView>
+        <HorizontalStackLayout>
+            <!-- כפתור Admin (יופיע רק למנהל) -->
+            <Button Margin="0"
+                Command="{Binding GoToAdminCommand}"
+                BackgroundColor="Wheat"
+                FontSize="24"
+                FontFamily="MyMaterialSymbols"
+                TextColor="Black"
+                Text="&#xf02e;"
+                HorizontalOptions="Start"
+                IsVisible="{Binding IsAdmin}"/>
+            <!-- כפתור Logout -->
+            <Button Margin="5"
+                    BackgroundColor="Wheat"
+                    Command="{Binding LogoutCommand}"
+                    FontSize="24"
+                    FontFamily="MyMaterialSymbols"
+                    TextColor="Black"
+                    Text="&#xe9ba;"
+                    HorizontalOptions="Start"/>
+
+            
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+    <FlyoutItem Title="Home">
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate views:MainPage}"
+            Route="MainPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Account">
+        <ShellContent
+            Title="Account"
+            ContentTemplate="{DataTemplate views:AccountPage}"
+            Route="AccountPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Admin" IsVisible="{Binding IsAdmin}">
+        <ShellContent
+            Title="Admin"
+            ContentTemplate="{DataTemplate views:AdminPage}"
+            Route="AdminPage" />
+    </FlyoutItem>
+
 </Shell>

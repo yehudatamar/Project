@@ -1,4 +1,4 @@
-﻿namespace Project
+﻿namespace Project.view
 {
     public partial class MainPage : ContentPage
     {

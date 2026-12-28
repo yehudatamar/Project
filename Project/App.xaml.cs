@@ -2,6 +2,7 @@
 
 public partial class App : Application
 {
+    public Models.AppUser? CurrentUser { get; set; } = null;
     public bool IsDebugMode { get; } = true; 
     public App()
     {

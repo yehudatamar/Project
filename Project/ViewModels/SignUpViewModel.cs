@@ -2,6 +2,7 @@
 using Project.Helpers;
 using Project.Services;
 using System.Windows.Input;
+using Project.view; // I ADDED THAT BECAUSE OF MAINPAGE LINE 175 
 
 namespace Project.ViewModels;
 
@@ -165,15 +166,15 @@ public class SignUpViewModel : ObservableObject
 
     private async void SignUp()
     {
-        // מעבר למסך הראשי לאחר הרשמה מוצלחת
-        if (Shell.Current != null)
+        // שמירת המשתמש החדש שנרשם ב-App
+        (App.Current as App)!.CurrentUser = new Models.AppUser
         {
-            await Shell.Current.GoToAsync("//MainPage");
-        }
-        else
-        {
-            Application.Current.MainPage = new MainPage();
-        }
+            UserEmail = UserEmail,
+            UserPassword = UserPassword,
+            IsAdmin = false // משתמש חדש שנרשם הוא לא מנהל
+        };
+        // מעבר ל-AppShell עם התפריט וכפתור ההתנתקות
+        Application.Current.Windows[0].Page = new AppShell(new AppShellViewModel());
     }
 
     private async void ExecuteSignIn()

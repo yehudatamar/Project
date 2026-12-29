@@ -6,4 +6,7 @@ public class AppUser
     public string UserPassword { get; set; } = string.Empty;
 
     public bool IsAdmin { get; set; } = false;
+
+    public string ProfileImagePath { get; set; } = string.Empty; // <-- שורה חדשה
+    public string? UserImageBase64 { get; set; }
 }

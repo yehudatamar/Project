@@ -171,7 +171,8 @@ public class SignUpViewModel : ObservableObject
         {
             UserEmail = UserEmail,
             UserPassword = UserPassword,
-            IsAdmin = false // משתמש חדש שנרשם הוא לא מנהל
+            IsAdmin = false ,// משתמש חדש שנרשם הוא לא מנהל
+            UserImageBase64 = (App.Current as App)!.TempUserImageBase64
         };
         // מעבר ל-AppShell עם התפריט וכפתור ההתנתקות
         Application.Current.Windows[0].Page = new AppShell(new AppShellViewModel());

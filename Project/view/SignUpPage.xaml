@@ -102,6 +102,17 @@
                        Text="{Binding Mobile}"/>
             </Border>
 
+            <!-- כפתור בחירת תמונת פרופיל -->
+            <Button CornerRadius="8"
+                    FontSize="18"
+                    HeightRequest="45"
+                    Margin="0,10,0,0"
+                    Text="Choose Profile Picture"
+                    TextColor="White"
+                    BackgroundColor="Transparent"
+                    BorderColor="#ccc"
+                    BorderWidth="1"
+                    Clicked="OnPickImageClicked"/>
             <!-- כפתור הרשמה -->
             <Button CornerRadius="8"
                     FontSize="20"

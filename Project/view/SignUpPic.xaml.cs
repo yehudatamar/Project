@@ -15,6 +15,7 @@ public partial class SignUpPic : ContentPage
             if(_userImageBase64 != value)
             {
                 _userImageBase64 = value;
+                (App.Current as App)!.TempUserImageBase64 = value;
                 OnPropertyChanged(nameof(UserImageBase64));
             }
         }
@@ -28,9 +29,13 @@ public partial class SignUpPic : ContentPage
 	{
 		InitializeComponent();
         BindingContext=this;
-	}
+    }
 
-    Image Mathods; 
+    Image Mathods;
+    private async void OnSaveAndBackClicked(object sender, EventArgs e)
+    {
+        await Navigation.PopAsync();
+    }
 
     public async Task InitializerPageAsync()
     {

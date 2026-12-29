@@ -38,6 +38,9 @@
                     HeightRequest="180"
                     Source="{Binding UserImageSource}"/> <!-- תמונה צריך להיות פה "-->
             </Border>
+            <Button Text="שמור וחזור"
+        Clicked="OnSaveAndBackClicked"
+        Margin="0,15,0,0" />
         </VerticalStackLayout>
 
         <VerticalStackLayout Grid.Row="1"/>

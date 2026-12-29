@@ -30,8 +30,35 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:Project.view"
-    Title="StudyFlow">
+    Title="StudyFlow"
+    FlyoutBackgroundColor="#1E293B"
 
+    >
+
+    <!-- חלק עליון של התפריט הצדדי -->
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="20,40,20,20" Spacing="10" BackgroundColor="#0F172A">
+            <Image Source="dotnet_bot.png"
+               HeightRequest="80"
+               WidthRequest="80"
+               HorizontalOptions="Center" />
+            <Label Text="StudyFlow"
+               TextColor="White"
+               FontSize="22"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <!-- חלק תחתון של התפריט הצדדי -->
+    <Shell.FlyoutFooter>
+        <VerticalStackLayout Padding="15" BackgroundColor="#0F172A">
+            <Label Text="Created by: Tamar Yehuda"
+               TextColor="#94A3B8"
+               FontSize="12"
+               HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </Shell.FlyoutFooter>
     <Shell.TitleView>
         <HorizontalStackLayout>
             <!-- כפתור Admin (יופיע רק למנהל) -->

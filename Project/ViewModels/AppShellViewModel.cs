@@ -9,10 +9,16 @@ public class AppShellViewModel : ViewModelBase
 
     public ICommand LogoutCommand { get; }
     public ICommand GoToAdminCommand { get; }
+
+    public ICommand GoToHomeCommand { get; }
+
+    public ICommand GoToAccountCommand { get; }
     public AppShellViewModel()
     {
         LogoutCommand = new Command(Logout);
         GoToAdminCommand = new Command(GoToAdmin); // <-- שורה חדשה
+        GoToHomeCommand = new Command(GoToHome);
+        GoToAccountCommand = new Command(GoToAccount);
     }
 
     private async void GoToAdmin(object obj)
@@ -30,4 +36,16 @@ public class AppShellViewModel : ViewModelBase
             Application.Current.Windows[0].Page = new NavigationPage(new SignInPage());
         });
     }
+
+    private async void GoToHome(object obj)
+    {
+        await Shell.Current.GoToAsync($"//{nameof(MainPage)}");
+    }
+
+    private async void GoToAccount(object obj)
+    {
+        await Shell.Current.GoToAsync($"//{nameof(AccountPage)}");
+    }
+
+
 }

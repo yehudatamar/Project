@@ -135,8 +135,8 @@ public class SignInViewModel : ObservableObject
         }
     }
 
-    // --- הבנאי (Constructor) ---
 
+    // --- הבנאי (Constructor) ---
     public SignInViewModel()
     {
         _db = new DBMokup();
@@ -144,7 +144,7 @@ public class SignInViewModel : ObservableObject
         TogglePasswordCommand = new Command(ExecuteTogglePassword);
         SignInCommand = new Command(ExecuteSignIn);
 
-        if((App.Current as App)!.IsDebugMode)
+        if ((App.Current as App)!.IsDebugMode)
         {
             UserName = "admin@mail.com";
             UserPassword = "admin";
@@ -171,20 +171,11 @@ public class SignInViewModel : ObservableObject
 
             await Task.Delay(500);
 
-            //if (Shell.Current != null)
-            //{
-            //    await Shell.Current.GoToAsync("//MainPage");
-            //}
-
-            (App.Current as App)!.CurrentUser = new Models.AppUser
-            {
-                UserEmail = UserName,
-                UserPassword = UserPassword,
-                IsAdmin = true // זמנית true כדי שתוכלי לראות את כפתור המנהל בבדיקה
-            };
+            // שליפת המשתמש האמיתי מה-DBMokup (כולל ההרשאה IsAdmin שלו)
+            (App.Current as App)!.CurrentUser = _db.GetUser(UserName);
 
             // מעבר ל-AppShell עם ה-ViewModel שיצרנו
-            Application.Current.Windows[0].Page = new AppShell(new AppShellViewModel());
+            Application.Current.Windows[0].Page = new AppShell();
         }
         else
         {
@@ -199,4 +190,6 @@ public class SignInViewModel : ObservableObject
             SignInMessageVisible = true;
         }
     }
+
+    
 }

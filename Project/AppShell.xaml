@@ -62,7 +62,7 @@
     <Shell.TitleView>
         <HorizontalStackLayout>
             <!-- כפתור Admin (יופיע רק למנהל) -->
-            <Button Margin="0"
+            <Button Margin="0,5,5,5"
                 Command="{Binding GoToAdminCommand}"
                 BackgroundColor="Wheat"
                 FontSize="24"
@@ -72,7 +72,7 @@
                 HorizontalOptions="Start"
                 IsVisible="{Binding IsAdmin}"/>
             <!-- כפתור Logout -->
-            <Button Margin="5"
+            <Button Margin="0,5,5,5"
                     BackgroundColor="Wheat"
                     Command="{Binding LogoutCommand}"
                     FontSize="24"
@@ -80,8 +80,27 @@
                     TextColor="Black"
                     Text="&#xe9ba;"
                     HorizontalOptions="Start"/>
+            <!-- 1. כפתור Home -->
+            <Button Margin="0,5,5,5"
+                Command="{Binding GoToHomeCommand}"
+                BackgroundColor="Wheat"
+                FontSize="24"
+                FontFamily="MyMaterialSymbols"
+                TextColor="Black"
+                Text="&#xe88a;"
+                HorizontalOptions="Start"/>
 
-            
+            <!-- 2. כפתור Account -->
+            <Button Margin="0,5,5,5"
+                Command="{Binding GoToAccountCommand}"
+                BackgroundColor="Wheat"
+                FontSize="24"
+                FontFamily="MyMaterialSymbols"
+                TextColor="Black"
+                Text="&#xe853;"
+                HorizontalOptions="Start"/>
+
+
         </HorizontalStackLayout>
     </Shell.TitleView>
 

@@ -166,18 +166,29 @@ public class SignUpViewModel : ObservableObject
 
     private async void SignUp()
     {
-        // שמירת המשתמש החדש שנרשם ב-App
-        (App.Current as App)!.CurrentUser = new Models.AppUser
-        {
-            UserEmail = UserEmail,
-            UserPassword = UserPassword,
-            IsAdmin = false ,// משתמש חדש שנרשם הוא לא מנהל
-            UserImageBase64 = (App.Current as App)!.TempUserImageBase64
-        };
-        // מעבר ל-AppShell עם התפריט וכפתור ההתנתקות
-        Application.Current.Windows[0].Page = new AppShell(new AppShellViewModel());
-    }
+        var app = (App.Current as App)!;
 
+        // 1. יצירת משתמש חדש עם כל הפרטים (כולל התמונה שכבר עשית)
+        var newUser = new Models.AppUser
+        {
+            FirstName = this.FirstName,
+            LastName = this.LastName,
+            UserEmail = this.UserEmail,
+            UserPassword = this.UserPassword,
+            UserMobile = this.Mobile,
+            IsAdmin = false, // משתמש חדש שנרשם הוא לא מנהל
+            UserImageBase64 = app.TempUserImageBase64
+        };
+
+        // 2. הוספת המשתמש ל-DBMokup (זה מה שהיה חסר)
+        _db.Insert(newUser);
+
+        // 3. שמירת המשתמש כ-CurrentUser
+        app.CurrentUser = newUser;
+
+        // 4. מעבר ל-AppShell
+        Application.Current.Windows[0].Page = new AppShell();
+    }
     private async void ExecuteSignIn()
     {
         //if (Shell.Current != null)
